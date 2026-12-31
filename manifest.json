@@ -1,0 +1,55 @@
+{
+  "id": "cup-tare.reaplugin",
+  "author": "Shinguk Kwon",
+  "name": "Dosing Cup Auto Tare",
+  "description": "Tares the scale by itself each time you put your dosing cup on it, and never while you add beans. Then locks the dose, so that your espresso cup does not change it. Can also set Dose, and Drink at the same ratio, from the beans. Shows its status under Dose in Streamline.",
+  "version": "0.1.5",
+  "apiVersion": 1,
+  "minDecaidVersion": "0.9.5",
+  "permissions": ["log", "api", "emit", "events.machine", "network.websocket"],
+  "settings": {
+    "CupWeight": {
+      "type": "number",
+      "label": "Dosing cup weight (g)",
+      "description": "Weight of your empty dosing cup. With a weight here, only that cup is tared (within 3 g). Use 0 for any cup.",
+      "default": 0
+    },
+    "LightestCup": {
+      "type": "number",
+      "label": "Lightest cup (g)",
+      "description": "Anything lighter than this is never tared. Keep it above your coffee dose, so that beans are not mistaken for a cup. Not used when a dosing cup weight is set.",
+      "default": 30
+    },
+    "SettleTime": {
+      "type": "number",
+      "label": "Settle time (seconds)",
+      "description": "How long the weight must hold still before the tare. Use a longer time if the scale is tared too early.",
+      "default": 1
+    },
+    "SetDose": {
+      "type": "boolean",
+      "label": "Set Dose automatically",
+      "description": "When you lift the cup, the weight of the beans is written to Dose (5 to 30 g).",
+      "default": false
+    },
+    "MultipleDose": {
+      "type": "boolean",
+      "label": "Multiple dose",
+      "description": "Weigh several doses in a row. Putting the empty dosing cup back unlocks the dose and starts a new weighing. When off, the dose stays locked until you make an espresso or tap \"New dose\".",
+      "default": false
+    },
+    "KeepRatio": {
+      "type": "boolean",
+      "label": "Change Drink to keep the ratio",
+      "description": "When Dose is set automatically, Drink changes with it so that the current ratio stays the same. Needs \"Set Dose automatically\".",
+      "default": false
+    }
+  },
+  "api": [
+    { "id": "skin", "type": "http", "data": {} },
+    { "id": "arm", "type": "http", "data": {} },
+    { "id": "new-dose", "type": "http", "data": {} },
+    { "id": "status", "type": "http", "data": {} },
+    { "id": "changed", "type": "websocket", "data": { "what": { "type": "string", "description": "\"skin\": the status under Dose changed; \"workflow\": Dose or Drink was set" } } }
+  ]
+}
